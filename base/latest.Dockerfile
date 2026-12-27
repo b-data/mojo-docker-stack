@@ -257,6 +257,7 @@ RUN cd /tmp \
     default/lib/libMLIR.so \
     default/lib/libMojo* \
     default/lib/libMSupport* \
+    default/lib/libTargetTraitsShared.so \
     default/lib/lldb* \
     default/lib/mojo* \
     /opt/modular/lib \
