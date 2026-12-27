@@ -231,10 +231,7 @@ RUN cd /tmp \
     cp -a default/lib/libjemalloc_preload.so \
       default/lib/libmax* \
       default/lib/libMGPRT.so \
-      default/lib/libnixl.so \
       default/lib/libNVPTX.so \
-      default/lib/libnvshmem* \
-      default/lib/nvshmem* \
       /opt/modular/lib; \
     cp -a default/lib/python${PYTHON_VERSION%.*}/site-packages/max* \
       /usr/local/lib/python${PYTHON_VERSION%.*}/site-packages; \
@@ -257,6 +254,7 @@ RUN cd /tmp \
     default/lib/libMLIR.so \
     default/lib/libMojo* \
     default/lib/libMSupport* \
+    default/lib/libTargetTraitsShared.so \
     default/lib/lldb* \
     default/lib/mojo* \
     /opt/modular/lib \
