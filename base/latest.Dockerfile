@@ -199,9 +199,11 @@ RUN cd /tmp \
   && if [ "${INSTALL_MAX}" = "1" ] || [ "${INSTALL_MAX}" = "true" ]; then \
     if [ "${MAX_VERSION}" = "nightly" ]; then \
       pixi init -c conda-forge -c https://conda.modular.com/max-nightly; \
+      pixi config set --local run-post-link-scripts insecure; \
       pixi add modular python==${PYTHON_VERSION%.*}; \
     else \
       pixi init -c conda-forge -c https://conda.modular.com/max; \
+      pixi config set --local run-post-link-scripts insecure; \
       pixi add modular==${MAX_VERSION} python==${PYTHON_VERSION%.*}; \
     fi \
   else \
@@ -247,8 +249,12 @@ RUN cd /tmp \
     default/bin/_mojo* \
     /opt/modular/bin \
   && cp -a default/lib/libAsyncRT* \
-    default/lib/libKGENCompilerRT* \
+    default/lib/libclangBasic.so \
+    default/lib/libKGEN* \
     default/lib/liblldb* \
+    default/lib/libLLVM* \
+    default/lib/libMDriver* \
+    default/lib/libMLIR.so \
     default/lib/libMojo* \
     default/lib/libMSupport* \
     default/lib/lldb* \
